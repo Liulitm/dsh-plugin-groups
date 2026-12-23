@@ -33,6 +33,9 @@ window.__ModuleLoader__.load({
       exportMarkdown: '导出 Markdown',
       refresh: '刷新',
       refreshing: '刷新中…',
+      addPlugin: '添加插件',
+      addPluginTitle: '打开官方添加插件界面',
+      addPluginUnavailable: '暂时找不到官方添加插件入口，请切到「已安装」标签使用顶部「添加插件」按钮。',
       loading: '正在读取当前 profile 的插件列表…',
       loadFailedTitle: '读取插件列表失败',
       loadFailed: '读取插件列表失败：{message}',
@@ -148,6 +151,9 @@ window.__ModuleLoader__.load({
       exportMarkdown: 'Export Markdown',
       refresh: 'Refresh',
       refreshing: 'Refreshing…',
+      addPlugin: 'Add plugin',
+      addPluginTitle: 'Open the official add-plugin dialog',
+      addPluginUnavailable: 'The official add-plugin control is unavailable right now. Use the Add plugin button on the Installed tab instead.',
       loading: 'Loading installed plugins for this profile…',
       loadFailedTitle: 'Could not load plugins',
       loadFailed: 'Could not load plugins: {message}',
@@ -695,6 +701,27 @@ window.__ModuleLoader__.load({
         statusOn: t('statusOn'),
         statusOff: t('statusOff'),
       }
+    }
+
+    /**
+     * Locate the official page's Add-plugin (or install-task) button inside its own toolbar.
+     * The toolbar stays mounted (hidden) on contributed tabs; clicking its button runs the official openInstall().
+     * Skips refresh (`aria-busy`), disabled buttons, and dropdown triggers (`aria-haspopup="menu"`).
+     */
+    function findOfficialOpenInstallButton(doc) {
+      if (!doc || typeof doc.querySelectorAll !== 'function') return null
+      const toolbars = doc.querySelectorAll('[data-plugin-toolbar]')
+      for (const toolbar of toolbars) {
+        if (!toolbar || typeof toolbar.querySelectorAll !== 'function') continue
+        const buttons = toolbar.querySelectorAll('button')
+        for (const btn of buttons) {
+          if (!btn || btn.disabled) continue
+          if (typeof btn.hasAttribute === 'function' && btn.hasAttribute('aria-busy')) continue
+          if (typeof btn.getAttribute === 'function' && btn.getAttribute('aria-haspopup') === 'menu') continue
+          if (typeof btn.click === 'function') return btn
+        }
+      }
+      return null
     }
 
     // -----------------------------------------------------------------------
@@ -1946,6 +1973,16 @@ window.__ModuleLoader__.load({
           }
         }, [load])
 
+        const handleAddPlugin = useCallback(() => {
+          const doc = typeof document !== 'undefined' ? document : null
+          const btn = findOfficialOpenInstallButton(doc)
+          if (btn !== null) {
+            btn.click()
+          } else {
+            setNotice({ tone: 'info', text: tRef.current('addPluginUnavailable') })
+          }
+        }, [])
+
         const handleToggle = useCallback((pkg, nextEnabled) => {
           if (nextEnabled && pkg.availability === 'missing' && pkg.installTarget !== undefined) {
             openOfficial(pkg.name)
@@ -2105,6 +2142,13 @@ window.__ModuleLoader__.load({
                   disabled: refreshing,
                   onClick: () => void load(false),
                 }, refreshing ? t('refreshing') : t('refresh')),
+                h('button', {
+                  type: 'button',
+                  className: 'dsh-pg-btn dsh-pg-btnPrimary',
+                  'data-dsh-pg-action': 'add-plugin',
+                  title: t('addPluginTitle'),
+                  onClick: handleAddPlugin,
+                }, icons.plus(), t('addPlugin')),
               ),
             ),
             h('div', { className: 'dsh-pg-metaRow' },
@@ -2283,6 +2327,7 @@ window.__ModuleLoader__.load({
         exportFileName,
         buildMarkdown,
         packageView,
+        findOfficialOpenInstallButton,
         packageStatus,
         isSwitchDisabled,
         reasonText,

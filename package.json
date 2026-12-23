@@ -1,6 +1,6 @@
 {
   "name": "@liulitm/dsh-plugin-groups",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "A tab in the Plugins page that groups profile-installed plugin bundles by their package names, with drag-and-drop ordering and Markdown export.",
   "engines": {

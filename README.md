@@ -31,6 +31,7 @@ dsh plugin --profile desktop remove @liulitm/dsh-plugin-groups
   - 卸载按钮在开关右侧，红色垃圾桶图标，仅 `pkg.removable === true` 时显示，二次确认（默认聚焦「取消」）后调用官方 `pluginManager.removeBundle(name)`。
 - **点卡片进官方详情页**：点包名调用官方传入的 `openPackage(pkg.name)` 打开官方原版详情页（组件、配置、介绍文档都是官方页面）。左上角 `< 插件` 返回按钮会切回「插件管理」标签。
 - **导出已安装 Markdown**：一键把当前 profile 所有已安装组合包导出为固定 4 列 Markdown 表格，支持下载 `.md` 文件或复制到剪贴板。
+- **添加插件入口**：工具栏最右侧「+ 添加插件」按钮直接打开官方原版安装弹窗（官方 `InstallDialog`），在当前「插件管理」标签上弹出，可安装 npm / Git / 本地目录包，安装完成后列表随官方变更事件自动刷新。
 
 ## 分组数据存储
 

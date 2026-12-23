@@ -433,7 +433,7 @@ assert.equal(headNodes.length, 0, 'stylesheet removed on disposal')
 // ---------------------------------------------------------------------------
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 assert.equal(pkg.name, '@liulitm/dsh-plugin-groups')
-assert.equal(pkg.version, '0.1.0')
+assert.equal(pkg.version, '0.1.1')
 assert.equal(pkg.engines.dsh, '^0.3.0-rc.4')
 assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
 assert.equal(pkg.dsh.client.platform, 'web')
