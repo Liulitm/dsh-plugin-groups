@@ -1,0 +1,57 @@
+{
+  "name": "@liulitm/dsh-plugin-groups",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A tab in the Plugins page that groups profile-installed plugin bundles by their package names, with drag-and-drop ordering and Markdown export.",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Liulitm/dsh-plugin-groups.git"
+  },
+  "homepage": "https://github.com/Liulitm/dsh-plugin-groups#readme",
+  "bugs": {
+    "url": "https://github.com/Liulitm/dsh-plugin-groups/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "plugin-manager",
+    "groups"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

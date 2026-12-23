@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="Plugin groups">
+  <g fill="none" stroke="#247bbf" stroke-width="1.7" stroke-linejoin="round">
+    <rect x="7" y="7.5" width="22" height="6" rx="1.8"/>
+    <rect x="7" y="15" width="22" height="6" rx="1.8" opacity="0.82"/>
+    <rect x="7" y="22.5" width="22" height="6" rx="1.8" opacity="0.64"/>
+  </g>
+  <g fill="#247bbf">
+    <rect x="9.4" y="9.3" width="4" height="2.4" rx="0.6"/>
+    <rect x="9.4" y="16.8" width="7" height="2.4" rx="0.6" opacity="0.82"/>
+    <rect x="9.4" y="24.3" width="10.5" height="2.4" rx="0.6" opacity="0.64"/>
+  </g>
+</svg>

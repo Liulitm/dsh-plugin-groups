@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin group manager",
+    "description": "Adds a Plugin manager tab beside Installed, Discover, and Connectors on the official Plugins page. Lists only plugin bundles installed in the current profile's dependencies with full package names as card titles. Supports dragging cards into groups and reordering within a group, creating, renaming, deleting, and collapsing groups, and switching or uninstalling bundles with the same remote calls and disabled rules as the official page. Clicking a card opens the official bundle detail page whose back button returns to this tab. Exports package names, versions, enabled states, and groups as a Markdown table (download .md or copy). Group layout is stored in browser localStorage; disabling or removing this plugin restores the untouched official page."
+  }
+}

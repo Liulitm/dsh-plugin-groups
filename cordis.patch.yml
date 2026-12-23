@@ -1,0 +1,5 @@
+# @liulitm/dsh-plugin-groups bundle patch
+# Inserts one plugin row; the Client half registers the "插件管理" tab on plugins.tab.
+- insert:
+    - id: dsh-plugin-groups
+      name: '@liulitm/dsh-plugin-groups'
